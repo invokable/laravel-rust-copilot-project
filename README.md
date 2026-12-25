@@ -59,10 +59,12 @@ cargo run -- copilot:ask "こんにちは" --model gpt-6-luna
 1. このリポジトリを GitHub へ push し、Laravel Cloud でアプリケーションを
    作成してリポジトリを接続します。
 2. ビルドコマンドに次を設定します（フロントエンドはないため npm は不要。
-   libssl-dev は Cloud のビルド環境にある前提です）。
+   libssl-dev は Cloud のビルド環境にある前提です）。同梱ランタイムを
+   含む最終リンクが重いため、並列度を落とさないとビルドが最終段階で
+   失敗することがあります（原因はログに出ません）。
 
    ```shell
-   cargo build --release
+   CARGO_BUILD_JOBS=2 cargo build --release
    ```
 
 3. デプロイコマンドは不要です（マイグレーションはありません）。
